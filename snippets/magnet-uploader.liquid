@@ -1,0 +1,45 @@
+{%- comment -%}
+  Magnet uploader (Uploadcare modal) + Shopify line item properties.
+  IMPORTANT: Must be rendered inside the product form (<form .../cart/add>).
+{%- endcomment -%}
+
+<div class="magnet-uploader-wrap" data-magnet-uploader>
+  <!-- Line item properties (must be INSIDE product form) -->
+  <input type="hidden" id="magnet_upload_urls" name="properties[Uploaded Photos]" value="">
+  <input type="hidden" id="magnet_size" name="properties[Magnet Size]" value="50x50">
+  <input type="hidden" id="magnet_dpi_report" name="properties[DPI Report]" value="">
+
+  <button type="button" id="openUploaderBtn" class="button button--full-width">
+    Upload picture
+  </button>
+
+  <p id="uploadStatus" style="margin:8px 0 0; font-size: 13px; opacity: .85;"></p>
+
+  <!-- Uploadcare config -->
+  <uc-config
+    id="ucConfigMagnet"
+    ctx-name="magnet-uploader"
+    pubkey="1d55d5d2aab29b9327b1"
+    img-only="true"
+    multiple="true"
+    multiple-min="1"
+    multiple-max="5"
+    source-list="camera,url,facebook,gdrive,gphotos,dropbox,local"
+    use-cloud-image-editor="true"
+    crop-preset="1:1"
+    confirm-upload="false"
+  ></uc-config>
+
+  <!-- Headless uploader (no visible UI) -->
+  <uc-file-uploader-regular
+    id="ucUploader"
+    ctx-name="magnet-uploader"
+    headless
+  ></uc-file-uploader-regular>
+
+  <!-- API provider we will use to open the modal -->
+  <uc-upload-ctx-provider
+    id="uploaderCtx"
+    ctx-name="magnet-uploader"
+  ></uc-upload-ctx-provider>
+</div>
